@@ -102,10 +102,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;margin
 
 /* Bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;font-size:.75rem;font-weight:700;color:var(--muted);min-height:64px}
 .nav button:focus-visible{outline:3px solid var(--yolk);outline-offset:-4px}
-.nav button .ico{width:56px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+.nav button .ico{width:52px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
 .nav button[aria-current="page"]{color:var(--ink)}
 .nav button[aria-current="page"] .ico{background:color-mix(in srgb,var(--primary) 20%,transparent);color:var(--primary)}
 
@@ -228,6 +228,35 @@ legend{font-weight:800;font-size:.88rem;margin-bottom:6px;padding:0}
 .opt.sm{min-height:36px;padding:5px 11px;font-size:.88rem}
 .all-box{border:1.5px dashed var(--line);border-radius:var(--radius-md);padding:10px 12px;margin:12px 0}
 .all-box summary{cursor:pointer;font-weight:800;padding:4px 0}
+/* Meals (v5) */
+.datebar{display:flex;align-items:center;gap:6px;margin:8px 0 4px}
+.datebar .lbl{flex:1;text-align:center;font-weight:800}
+.datebar .icon-btn{border:1.5px solid var(--line);background:var(--surface);width:44px;height:44px}
+.plan{--c:var(--primary);background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:var(--radius-lg);padding:12px 14px;margin:10px 0}
+.plan .slot{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.plan .slot .tag{text-transform:none;letter-spacing:0;font-weight:800;font-size:.72rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--yolk) 25%,transparent);color:color-mix(in srgb,var(--yolk) 45%,var(--ink))}
+.plan .slot .tag.fe{background:color-mix(in srgb,var(--r-loved) 16%,transparent);color:var(--r-loved)}
+.plan-name{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;font-family:var(--font-display);font-weight:600;font-size:1.15rem;line-height:1.2;margin:4px 0 6px;border-radius:8px}
+.plan-name:focus-visible{outline:3px solid var(--yolk)}
+.plan .why{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.plan .acts{display:flex;gap:8px;margin-top:10px}
+.plan .acts .btn{min-height:40px;padding:0 14px;font-size:.9rem;flex:1}
+.mini.new{border-style:dashed}
+.mini.bad{border-color:var(--r-reaction);color:var(--r-reaction)}
+.lib-row .why{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.lib-row button{align-items:flex-start}
+.al-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--line)}
+.al-row:last-child{border-bottom:0}
+.al-row .nm{flex:1;font-weight:700}
+.al-row .nm small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.switch{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem;min-height:38px}
+.switch[aria-pressed="true"]{background:var(--r-reaction);border-color:var(--r-reaction);color:#fff}
+.toggle-row{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.toggle-row .txt{flex:1}
+.toggle-row .txt b{display:block}
+.toggle-row .txt small{color:var(--muted);font-size:.85rem}
+.toggle-row .switch[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.src{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -241,6 +270,7 @@ legend{font-weight:800;font-size:.88rem;margin-bottom:6px;padding:0}
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
     <button data-tab="foods"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg></span>Foods</button>
+    <button data-tab="meals"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 12v9M17 21V3c-2 1-3 4-3 7s1 3 3 3"/></svg></span>Meals</button>
     <button data-tab="allergens"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Allergens</button>
     <button data-tab="diary"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Diary</button>
     <button data-tab="progress"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20v-6"/></svg></span>Progress</button>
@@ -251,6 +281,7 @@ legend{font-weight:800;font-size:.88rem;margin-bottom:6px;padding:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept="application/json,.json" hidden>
 
+<script src="meals.js"></script>
 <script>
 /* =========================================================================
    CONFIG — edit here. Everything app-specific lives in this block.
@@ -310,7 +341,8 @@ const MEALS = [
 // Iron-rich vegetarian foods (non-haem iron). Shown with an "Fe" badge and counted on Progress.
 const IRON_RICH = new Set(['Red lentils','Yellow lentils','Green lentils','Puy lentils','Split peas','Chickpeas','Hummus','Egg','Tofu','Silken tofu','Tempeh','Edamame',
   'Black beans','Butter beans','Cannellini beans','Kidney beans','Adzuki beans','Black-eyed beans','Borlotti beans','Broad beans','Haricot beans','Mung beans','Pinto beans',
-  'Quinoa','Oats','Kale','Spinach','Tahini']);
+  'Quinoa','Oats','Kale','Spinach','Tahini',
+  'Gram flour','Soya mince','Wheat biscuit cereal','Raisins']); // BS, v5: foods added for meal suggestions; iron per First Steps Nutrition Trust table
 
 /* Catalogue. Format: 'Name' or 'Name:allergen,allergen'. EXTRA = suggested additions beyond the original chart. */
 const CORE = {
@@ -323,13 +355,15 @@ const CORE = {
   nuts:['Peanut butter:peanut'],
   herbs:['Basil','Cinnamon','Coriander','Ginger','Oregano','Paprika','Rosemary','Thyme','Turmeric'],
 };
+/* BS, v5: Okra, Raisins, Sultanas, Rhubarb, Coconut milk, Soya mince, Gram flour, Soya milk/yoghurt, Wheat biscuit cereal,
+   Shredded wheat and Semolina added so every ingredient in meals.js is a tracked food (allergens come from these tags). */
 const EXTRA = {
-  veg:['Asparagus','Beetroot','Brussels sprouts','Butternut squash','Celeriac:celery','Kale','Leek','Pak choi','Peas','Red cabbage','Swede','Sweetcorn','Turnip'],
-  fruit:['Blackberry','Cherry','Clementine','Date','Fig','Papaya','Prune'],
-  protein:['Green lentils','Puy lentils','Split peas','Hummus:seeds','Quorn:egg','Silken tofu:soya'],
-  beans:['Adzuki beans','Black-eyed beans','Borlotti beans','Broad beans','Haricot beans','Mung beans','Pinto beans'],
-  dairy:['Cottage cheese:milk','Cream cheese:milk','Greek yoghurt:milk','Paneer:milk','Ricotta:milk'],
-  grains:['Barley:gluten','Buckwheat','Bulgur wheat:gluten','Millet','Polenta','Rye bread:gluten','Spelt:gluten'],
+  veg:['Asparagus','Beetroot','Brussels sprouts','Butternut squash','Celeriac:celery','Kale','Leek','Okra','Pak choi','Peas','Red cabbage','Swede','Sweetcorn','Turnip'],
+  fruit:['Blackberry','Cherry','Clementine','Coconut milk (in cooking)','Date','Fig','Papaya','Prune','Raisins','Rhubarb','Sultanas'],
+  protein:['Green lentils','Puy lentils','Split peas','Hummus:seeds','Quorn:egg','Silken tofu:soya','Soya mince:soya'],
+  beans:['Adzuki beans','Black-eyed beans','Borlotti beans','Broad beans','Gram flour','Haricot beans','Mung beans','Pinto beans'],
+  dairy:['Cottage cheese:milk','Cream cheese:milk','Greek yoghurt:milk','Paneer:milk','Ricotta:milk','Soya milk (in cooking):soya','Soya yoghurt:soya'],
+  grains:['Barley:gluten','Buckwheat','Bulgur wheat:gluten','Millet','Polenta','Rye bread:gluten','Semolina:gluten','Shredded wheat:gluten','Spelt:gluten','Wheat biscuit cereal:gluten'],
   nuts:['Almond butter:treenut','Cashew butter:treenut','Ground almonds:treenut','Ground walnuts:treenut','Tahini:seeds','Chia seeds:seeds','Ground flaxseed:seeds','Hemp seeds:seeds','Sunflower seed butter:seeds'],
   herbs:['Cardamom','Chives','Cumin','Dill','Garlic','Mint','Nutmeg','Parsley','Sage'],
 };
@@ -363,6 +397,18 @@ const TIPS = {
   'Celeriac':'Counts as celery for allergens.',
   'Paneer':'Pasteurised and full-fat. Soft cubes are easy to grip.',
 };
+Object.assign(TIPS, MEAL_TIPS); // BS, v5: safety notes for foods added with meals.js
+
+/* BS, v5: meal suggestion defaults. Users change these in Meals → Meal settings. */
+const PREFS_DEFAULT = () => ({
+  stage:'auto',          // 'auto' (from date of birth) or a STAGES id: 6, 7, 10, 12
+  meals:'auto',          // 'auto' (stage default) or 1, 2, 3 main meals a day
+  snacks:true,           // include the 2 snacks from 12 months
+  avoid:[],              // allergen ids never suggested (diagnosed allergy or told to avoid)
+  onlyIntroduced:true,   // only suggest meals whose allergens are already introduced
+  avoidReactions:true,   // leave out allergens and foods with a logged "Possible reaction"
+  introduce:'auto',      // 'auto' | 'off' | allergen id: include one meal a day that introduces one new allergen
+});
 
 /* =========================================================================
    Catalogue build + state
@@ -378,9 +424,10 @@ for (const c of CATEGORIES){
   (EXTRA[c.id]||[]).forEach(s => BUILTIN.push(parseEntry(c.id, s, true)));
 }
 
-const blankState = () => ({ v:2, baby:{name:'',dob:'',start:''}, log:{}, loved:{}, custom:[], hidden:[], lastExport:'', collapsed:{}, welcomeDone:false });
+const blankState = () => ({ v:2, baby:{name:'',dob:'',start:'',weight:'',weighed:''}, log:{}, loved:{}, custom:[], hidden:[], lastExport:'', collapsed:{}, welcomeDone:false, prefs:PREFS_DEFAULT() });
+const withDefaults = s => { s.prefs = Object.assign(PREFS_DEFAULT(), s.prefs||{}); s.baby = Object.assign(blankState().baby, s.baby||{}); return s; }; // older backups have no prefs
 let state = load();
-const ui = { tab:'foods', q:'', filter:'all', deferredInstall:null };
+const ui = { tab:'foods', q:'', filter:'all', deferredInstall:null, planOffset:0, shuffle:{}, libQ:'', libSlot:'all' };
 const label = (list,id) => (list.find(x=>x.id===id)||{}).label || '';
 const alName = id => ALLERGENS.find(x=>x.id===id).name;
 const listText = arr => arr.length<2 ? arr.join('') : arr.slice(0,-1).join(', ')+' and '+arr[arr.length-1];
@@ -389,7 +436,7 @@ function load(){
   try{
     const raw = localStorage.getItem(CONFIG.storageKey);
     if (!raw) return blankState();
-    return Object.assign(blankState(), JSON.parse(raw));
+    return withDefaults(Object.assign(blankState(), JSON.parse(raw)));
   }catch(e){ return blankState(); }
 }
 function save(){
@@ -625,6 +672,241 @@ function renderDiary(){
     }).join('')}</section>`).join('');
 }
 
+/* =========================================================================
+   Meal suggestions (v5). Library, stage guidance and sources live in meals.js.
+   Allergens and iron for each meal are derived from the food catalogue, never typed twice.
+   ========================================================================= */
+const RECIPE_INDEX = RECIPES.map(r=>{
+  const foods=r.foods.map(n=>BUILTIN.find(f=>f.name===n)).filter(Boolean);
+  return {...r, foodIds:foods.map(f=>f.id), al:[...new Set(foods.flatMap(f=>f.al))], iron:foods.some(f=>f.iron),
+    vitC:r.foods.some(n=>VITAMIN_C.has(n)), allVeg:foods.every(f=>f.cat==='veg')};
+});
+const recipeById = id => RECIPE_INDEX.find(r=>r.id===id);
+const stageById = id => STAGES.find(s=>s.id===+id);
+const SLOT_NAMES = {first:'First tastes', breakfast:'Breakfast', main:'Main meal', pudding:'Pudding', snack:'Snack'};
+const FROM_LABEL = {6:'around 6 months', 7:'7 months', 10:'10 months', 12:'12 months'};
+const alNames = ids => listText(ids.map(a=>alName(a).toLowerCase()));
+const isoOffset = n => { const d=new Date(); d.setDate(d.getDate()+n); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const inStage = (r, st) => r.from<=st.id && (r.to==null || st.id<=r.to);
+
+function babyMonths(){
+  if (!state.baby.dob) return null;
+  const dob=parseISO(state.baby.dob), now=new Date();
+  let m=(now.getFullYear()-dob.getFullYear())*12+(now.getMonth()-dob.getMonth());
+  if (now.getDate()<dob.getDate()) m--;
+  return m<0 ? null : m;
+}
+function autoStage(){ const m=babyMonths(); return m==null||m<7 ? 6 : m<10 ? 7 : m<12 ? 10 : 12; }
+function currentStage(){ return stageById(state.prefs.stage==='auto' ? autoStage() : state.prefs.stage) || STAGES[0]; }
+
+function allergenState(){
+  const out={};
+  ALLERGENS.forEach(a=>{ const s=allergenStatus(a); out[a.id]={introduced:s.all.length>0, reaction:s.cls==='bad', first:s.all.length?s.all[0].d:null}; });
+  return out;
+}
+/* Which single new allergen (if any) the plan may introduce today. Respects CONFIG.allergenGapDays. */
+function introduceTarget(as){
+  const p=state.prefs;
+  if (!p.onlyIntroduced || p.introduce==='off') return null;
+  const ok=id=>as[id] && !as[id].introduced && !p.avoid.includes(id);
+  if (p.introduce!=='auto') return ok(p.introduce) ? p.introduce : null;
+  const today=todayISO();
+  if (ALLERGENS.some(a=>as[a.id].first && daysBetween(as[a.id].first,today)<CONFIG.allergenGapDays)) return null;
+  const next=ALLERGENS.find(a=>ok(a.id));
+  return next ? next.id : null;
+}
+function mealCtx(){
+  const as=allergenState();
+  const rxFoods=new Set(Object.entries(state.log).filter(([,arr])=>arr.some(t=>t.r==='reaction')).map(([id])=>id));
+  return {as, rxFoods, intro:introduceTarget(as), stage:currentStage()};
+}
+/* Safety check for one meal. Returns ok, the reasons it was left out, and the allergen it introduces (if any). */
+function recipeCheck(r, ctx){
+  const p=state.prefs, why=[];
+  const avoided=r.al.filter(a=>p.avoid.includes(a));
+  if (avoided.length) why.push(`contains ${alNames(avoided)}, which is set to avoid`);
+  if (p.avoidReactions){
+    const rxA=r.al.filter(a=>ctx.as[a].reaction && !p.avoid.includes(a));
+    if (rxA.length) why.push(`contains ${alNames(rxA)}, which has a reaction logged`);
+    const rxF=r.foodIds.filter(id=>ctx.rxFoods.has(id));
+    if (rxF.length) why.push(`${listText(rxF.map(id=>foodById(id).name))} had a reaction logged`);
+  }
+  let introduces=null;
+  if (p.onlyIntroduced){
+    const fresh=r.al.filter(a=>!ctx.as[a].introduced && !p.avoid.includes(a));
+    if (fresh.length===1 && fresh[0]===ctx.intro) introduces=fresh[0];
+    else if (fresh.length) why.push(`${alNames(fresh)} not introduced yet`);
+  }
+  return {ok:!why.length, why, introduces};
+}
+
+/* Slots for a day at this stage, following NHS meal patterns (puddings from 10 months, 2 snacks from 12 months). */
+function planSlots(st){
+  const p=state.prefs, n = p.meals==='auto' ? st.mains : +p.meals;
+  const mains = n===1 ? [['lunch', p.meals==='auto' ? "Today's meal" : 'Lunch']]
+              : n===2 ? [['breakfast','Breakfast'],['tea','Tea']]
+              : [['breakfast','Breakfast'],['lunch','Lunch'],['tea','Tea']];
+  const out=[];
+  mains.forEach(([k,l],i)=>{
+    if (st.snacks && p.snacks && i>0) out.push({k:'snack'+i, label:'Snack', pool:['snack'], log:'snack'});
+    const pool = st.id===6 ? ['first','breakfast','main'] : k==='breakfast' ? ['breakfast'] : ['main'];
+    out.push({k, label:l, pool, log:k==='tea'?'dinner':k, main:true});
+    if (st.puddings && k!=='breakfast') out.push({k:k+'-pud', label:'Pudding', pool:['pudding'], log:k==='tea'?'dinner':k});
+  });
+  return out;
+}
+/* Deterministic per date, so the plan is stable through the day. "Something else" steps down the ranking for that slot. */
+function dayPlan(date, ctx){
+  const st=ctx.stage, T=CONFIG.triesTarget, used=new Set(); let iron=false, introUsed=false;
+  return planSlots(st).map(s=>{
+    const cands=RECIPE_INDEX.filter(r=>s.pool.includes(r.slot) && inStage(r,st) && !used.has(r.id))
+      .map(r=>({r, c:recipeCheck(r,ctx)})).filter(x=>x.c.ok && !(introUsed && x.c.introduces));
+    if (!cands.length) return {s, r:null};
+    const seed=date+'|'+s.k;
+    cands.forEach(x=>{
+      const r=x.r, n=r.foodIds.map(id=>tries(id).length);
+      let sc=(Math.abs(hash(r.id+seed))%1000)/1000*3;            // daily rotation
+      sc+=Math.min(2, n.filter(v=>v===0).length)*0.6;             // new foods
+      sc+=Math.min(2, n.filter(v=>v>0&&v<T).length)*0.8;          // foods part-way through their tries
+      sc+=r.foodIds.filter(id=>state.loved[id]).length*0.4;       // favourites
+      if (s.main && !iron && r.iron) sc+=3;                       // at least one iron-rich meal a day
+      if (r.iron && r.vitC) sc+=1;                                // vitamin C helps iron absorption
+      if (x.c.introduces) sc+=4 - Math.max(0, n.filter(v=>v===0).length-1)*1.2; // introduce the allergen in a simple meal, not alongside other new foods
+      if (st.id===6 && r.allVeg) sc+=1.5;                         // NHS: start with vegetables
+      x.sc=sc;
+    });
+    cands.sort((a,b)=>b.sc-a.sc);
+    const pick=cands[(ui.shuffle[seed]||0) % cands.length];
+    used.add(pick.r.id); if (pick.r.iron && s.main) iron=true; if (pick.c.introduces) introUsed=true;
+    return {s, r:pick.r, c:pick.c};
+  });
+}
+
+const ingChip = id => { const f=foodById(id), n=tries(id).length, bad=tries(id).some(t=>t.r==='reaction');
+  return `<button class="mini${n?' done':' new'}${bad?' bad':''}" data-act="food" data-id="${id}">${esc(f.name)}${f.al.length?' <span class="al-badge" aria-label="contains an allergen">A</span>':''}</button>`; };
+const introTip = a => `<div class="tip" style="margin:8px 0 0"><b>First time for ${esc(alName(a).toLowerCase())}.</b> Offer a very small amount and watch for any reaction.</div>`;
+
+function planCard({s,r,c}){
+  if (!r) return `<article class="plan"><p class="slot">${s.label}</p><p class="why">Nothing in the library fits this slot with your current settings. Check Meal settings.</p></article>`;
+  const T=CONFIG.triesTarget, nm=id=>foodById(id).name;
+  const fresh=r.foodIds.filter(id=>!tries(id).length).map(nm);
+  const mid=r.foodIds.filter(id=>{const n=tries(id).length; return n>0&&n<T;}).map(id=>`${nm(id)} (${tries(id).length+1} of ${T})`);
+  const why=[fresh.length?`New: ${listText(fresh)}`:'', mid.length?`Next try: ${listText(mid)}`:''].filter(Boolean).map(esc).join(' · ');
+  const tags=(c.introduces?`<span class="tag">Introduces ${esc(alName(c.introduces).toLowerCase())}</span>`:'')+(r.iron&&s.main?`<span class="tag fe">${r.vitC?'Iron + vitamin C':'Iron-rich'}</span>`:'');
+  return `<article class="plan" style="--c:${catById(foodById(r.foodIds[0]).cat).colour}">
+    <p class="slot">${s.label}${tags}</p>
+    <button class="plan-name" data-act="recipe" data-r="${r.id}">${esc(r.name)}</button>
+    <div class="mini-chips">${r.foodIds.map(ingChip).join('')}</div>
+    ${why?`<p class="why">${why}</p>`:''}
+    ${c.introduces?introTip(c.introduces):''}
+    <div class="acts"><button class="btn ghost" data-act="plan-shuffle" data-k="${s.k}" aria-label="Suggest something else for ${esc(s.label)}">Something else</button>
+      <button class="btn" data-act="recipe-log" data-r="${r.id}" data-m="${s.log}">Log this</button></div>
+  </article>`;
+}
+
+function renderMeals(){
+  const ctx=mealCtx(), st=ctx.stage, p=state.prefs, date=isoOffset(ui.planOffset);
+  const plan=dayPlan(date, ctx), m=babyMonths();
+  const who=state.baby.name ? esc(state.baby.name)+"'s" : 'Your';
+  const dayLbl = ui.planOffset===0?'Today':ui.planOffset===1?'Tomorrow':ui.planOffset===-1?'Yesterday':fmtLong(date);
+  const notes=[];
+  if (!state.baby.dob && p.stage==='auto') notes.push(`<div class="note" style="margin-top:10px"><p>Add a date of birth so the plan matches your baby's age. Showing around 6 months for now.</p><div class="btn-row"><button class="btn ghost" data-tab="progress">Add date of birth</button><button class="btn ghost" data-act="meal-settings">Pick a stage</button></div></div>`);
+  if (m!=null && m<6) notes.push(`<div class="note" style="margin-top:10px"><p>NHS advice is to start solid foods at around 6 months. Talk to your health visitor before starting earlier.</p></div>`);
+  const ironMain=plan.some(x=>x.r && x.r.iron && x.s.main);
+  return `<div class="page-title"><h1>Meals</h1><p>${who} plan · ${st.label.toLowerCase()}${p.stage!=='auto'?' (set by you)':''}</p></div>
+  ${notes.join('')}
+  <div class="datebar">
+    <button class="icon-btn" data-act="plan-day" data-v="-1" aria-label="Previous day" ${ui.planOffset<=-7?'disabled':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    <span class="lbl">${dayLbl}${ui.planOffset?` <button class="chip" data-act="plan-day" data-v="0" style="margin-left:6px;min-height:30px;padding:2px 10px">Today</button>`:''}</span>
+    <button class="icon-btn" data-act="plan-day" data-v="1" aria-label="Next day" ${ui.planOffset>=13?'disabled':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  ${p.avoid.length?`<p class="muted" style="margin:4px 4px 0;font-size:.9rem">Never suggesting ${esc(alNames(p.avoid))}.</p>`:''}
+  ${plan.map(planCard).join('')}
+  ${!ironMain?`<div class="note"><p>No iron-rich meal fits today's settings. Try Browse all meals, or check Meal settings.</p></div>`:''}
+  <div class="btn-row"><button class="btn" data-act="meal-library">Browse all meals</button><button class="btn ghost" data-act="meal-settings">Meal settings</button></div>
+  <details class="panel"><summary style="cursor:pointer;font-weight:800">Guidance for ${st.label.toLowerCase()}</summary>
+    <p><b>Meals.</b> ${esc(st.meals)}</p><p><b>Texture.</b> ${esc(st.texture)}</p><p><b>How much.</b> ${esc(PORTION_NOTE)}</p>
+    <p style="margin-bottom:0"><a href="${st.url}" target="_blank" rel="noopener">NHS: ${st.label.toLowerCase()}</a> · <a href="${PORTION_SRC.url}" target="_blank" rel="noopener">${PORTION_SRC.label}</a></p></details>
+  <p class="src">Meal ideas are from First Steps Nutrition Trust and NHS Start for Life, plus simple combinations of foods on the NHS list. A guide, not medical advice. If your baby has a diagnosed allergy, follow your doctor or dietitian.</p>`;
+}
+
+/* --- Meal detail --- */
+function openRecipe(id){
+  const r=recipeById(id), ctx=mealCtx(), c=recipeCheck(r,ctx), st=ctx.stage, src=SOURCES[r.src];
+  const who=state.baby.name?esc(state.baby.name):'your baby';
+  const suits = r.to!=null ? 'Around 6 months' : `From ${FROM_LABEL[r.from]}`;
+  const tips=[...new Set(r.foods)].filter(n=>TIPS[n]).map(n=>`<li><b>${esc(n)}:</b> ${esc(TIPS[n])}</li>`).join('');
+  openSheet(`
+    <h2>${esc(r.name)}</h2>
+    <p class="sub">${SLOT_NAMES[r.slot]} · ${suits}${r.al.length?' · contains '+alNames(r.al):''}${r.iron?' · iron-rich':''}</p>
+    ${!c.ok?`<div class="note warn"><p><b>Not suggested for ${who}:</b> ${esc(c.why.join('; '))}.</p></div>`:''}
+    ${c.introduces?introTip(c.introduces):''}
+    ${!inStage(r,st)?`<div class="note"><p>This is suggested ${r.to!=null?'at around 6 months':'from '+FROM_LABEL[r.from]}. Your current stage is ${st.label.toLowerCase()}.</p></div>`:''}
+    <h3 style="margin-top:14px;font-size:1.05rem">Foods</h3>
+    <div class="mini-chips" style="margin-top:6px">${r.foodIds.map(ingChip).join('')}</div>
+    <h3 style="margin-top:14px;font-size:1.05rem">How to make it</h3><p style="margin:4px 0">${esc(r.how)} No added salt or sugar.</p>
+    <div class="tip"><b>Texture at ${esc(st.label.toLowerCase())}:</b> ${esc(st.texture)}</div>
+    ${tips?`<h3 style="margin-top:14px;font-size:1.05rem">Safety</h3><ul style="margin:4px 0;padding-left:20px">${tips}</ul>`:''}
+    <p class="src">Idea: <a href="${src.url}" target="_blank" rel="noopener">${esc(src.label)}</a>. Preparation notes are Little Plates' own wording.</p>
+    <div class="sheet-foot"><button class="btn" data-act="recipe-log" data-r="${id}" data-m="">Log this meal</button></div>`);
+}
+function logRecipe(id, m){
+  const r=recipeById(id), planDate=ui.tab==='meals'?isoOffset(ui.planOffset):todayISO();
+  mealDraft={d:planDate>todayISO()?todayISO():planDate, m:m||(r.slot==='breakfast'||r.slot==='snack'?r.slot:defaultMeal()), items:r.foodIds.map(fid=>newItem(fid)), open:null, n:r.name, q:''};
+  openMeal(true);
+}
+
+/* --- Browse the whole library --- */
+const LIB_SLOTS=[['all','All'],['breakfast','Breakfast'],['main','Mains'],['pudding','Puddings'],['snack','Snacks'],['first','First tastes']];
+function openLibrary(){
+  openSheet(`<h2>All meals</h2><p class="sub">${RECIPES.length} ideas, checked against ${esc(currentStage().label.toLowerCase())} and your allergen settings.</p>
+    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="visually-hidden">Search meals</span><input id="lq" type="search" placeholder="Search meals or foods" value="${esc(ui.libQ)}" autocomplete="off"></label>
+    <div class="chips" role="group" aria-label="Meal type">${LIB_SLOTS.map(([v,l])=>`<button class="chip" data-act="lib-slot" data-v="${v}" aria-pressed="${ui.libSlot===v}">${l}</button>`).join('')}</div>
+    <div id="libList"></div>`);
+  renderLibList();
+}
+function renderLibList(){
+  const box=document.getElementById('libList'); if (!box) return;
+  const ctx=mealCtx(), st=ctx.stage, q=ui.libQ.toLowerCase();
+  const fits=[], other=[], blocked=[];
+  RECIPE_INDEX.filter(r=>(ui.libSlot==='all'||r.slot===ui.libSlot) && (!q || r.name.toLowerCase().includes(q) || r.foods.some(n=>n.toLowerCase().includes(q))))
+    .forEach(r=>{ const c=recipeCheck(r,ctx); (!c.ok?blocked:inStage(r,st)?fits:other).push({r,c}); });
+  const row=({r},why)=>`<li class="lib-row"><button data-act="recipe" data-r="${r.id}"><span class="cat-dot" style="background:${catById(foodById(r.foodIds[0]).cat).colour};margin-top:7px"></span>
+    <span style="flex:1;min-width:0"><b style="display:block">${esc(r.name)}</b><span class="why">${esc(why)}</span></span>${r.iron?'<span class="fe-badge" aria-label="iron-rich">Fe</span>':''}</button></li>`;
+  const fitWhy=({r,c})=>[SLOT_NAMES[r.slot], c.introduces?'introduces '+alName(c.introduces).toLowerCase():'', r.al.length?'contains '+alNames(r.al):''].filter(Boolean).join(' · ');
+  let html = fits.length ? `<ul class="pick-list">${fits.map(x=>row(x,fitWhy(x))).join('')}</ul>` : '<p class="muted">Nothing matches for this stage.</p>';
+  if (other.length) html+=`<details class="all-box"><summary>Other stages (${other.length})</summary><ul class="pick-list">${other.map(x=>row(x, x.r.to!=null?'Around 6 months':`From ${FROM_LABEL[x.r.from]}`)).join('')}</ul></details>`;
+  if (blocked.length) html+=`<details class="all-box"><summary>Left out by allergen settings (${blocked.length})</summary><ul class="pick-list">${blocked.map(x=>row(x, x.c.why.join('; '))).join('')}</ul></details>`;
+  box.innerHTML=html;
+}
+
+/* --- Settings --- */
+function openMealSettings(){
+  const p=state.prefs, as=allergenState(), auto=stageById(autoStage());
+  const opt=(act,v,label)=>{ const cur=act==='pf-stage'?p.stage:act==='pf-meals'?p.meals:p.introduce;
+    return `<button type="button" class="opt" data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${label}</button>`; };
+  const tog=(k,title,sub)=>`<div class="toggle-row"><div class="txt"><b>${title}</b><small>${sub}</small></div><button type="button" class="switch" data-act="pf-flag" data-k="${k}" aria-pressed="${!!p[k]}">${p[k]?'On':'Off'}</button></div>`;
+  const stat=id=>as[id].reaction?'Reaction logged':as[id].introduced?'Introduced':'Not introduced yet';
+  const notIn=ALLERGENS.filter(a=>!as[a.id].introduced);
+  openSheet(`<h2>Meal settings</h2><p class="sub">Changes apply straight away.</p>
+    <fieldset><legend>Stage</legend><div class="opt-group">${opt('pf-stage','auto',`Auto${state.baby.dob?` (${auto.label.toLowerCase()})`:''}`)}${STAGES.map(s=>opt('pf-stage',s.id,s.label)).join('')}</div>
+      <p class="muted" style="font-size:.85rem;margin:6px 0 0">Auto uses the date of birth. Choose a stage yourself if your baby was born early or your health visitor has advised something different.</p></fieldset>
+    <fieldset><legend>Main meals a day</legend><div class="opt-group">${opt('pf-meals','auto','Auto, by stage')}${[1,2,3].map(n=>opt('pf-meals',n,String(n))).join('')}</div></fieldset>
+    ${tog('snacks','Snacks from 12 months','NHS: 2 healthy snacks a day from 12 months. Not needed before then.')}
+    <fieldset><legend>Allergens</legend>
+      ${tog('onlyIntroduced','Only suggest allergens already introduced','Meals with an allergen not logged yet are left out, apart from one you are introducing.')}
+      ${tog('avoidReactions','Leave out anything with a reaction logged','Uses "Possible reaction" entries from your log, for both the allergen and the food.')}
+      <p class="mi-label">Never suggest (for example, a diagnosed allergy)</p>
+      ${ALLERGENS.map(a=>`<div class="al-row"><span class="nm">${a.name}<small>${stat(a.id)}</small></span><button type="button" class="switch" data-act="pf-avoid" data-v="${a.id}" aria-pressed="${p.avoid.includes(a.id)}" aria-label="Never suggest ${a.name}">${p.avoid.includes(a.id)?'Avoiding':'Avoid'}</button></div>`).join('')}
+    </fieldset>
+    <fieldset><legend>Help introduce allergens</legend>
+      <p class="muted" style="font-size:.85rem;margin:0 0 8px">Adds one meal a day with a single new allergen, then waits ${CONFIG.allergenGapDays} days before the next. Needs "Only suggest allergens already introduced" on.</p>
+      <div class="opt-group">${opt('pf-intro','auto','Auto, next in list')}${opt('pf-intro','off','Off')}${notIn.map(a=>opt('pf-intro',a.id,a.name)).join('')}</div></fieldset>
+    <div class="note"><p><b>Weight.</b> Record it in Progress → Baby for the shared summary. NHS and First Steps Nutrition Trust guidance plans meals by age and appetite, not weight, so weight does not change suggestions.</p></div>
+    <div class="sheet-foot"><button class="btn" data-act="close-sheet">Done</button></div>`);
+}
+
 function renderProgress(){
   const foods=allFoods();
   const tried=foods.filter(f=>tries(f.id).length).length;
@@ -659,6 +941,9 @@ function renderProgress(){
     <label class="field"><span>Name</span><input data-baby="name" value="${esc(state.baby.name)}" autocomplete="off"></label>
     <label class="field"><span>Date of birth</span><input type="date" data-baby="dob" value="${esc(state.baby.dob)}" max="${todayISO()}"></label>
     <label class="field"><span>Started weaning</span><input type="date" data-baby="start" value="${esc(state.baby.start)}" max="${todayISO()}"></label>
+    <label class="field"><span>Weight (kg, optional)</span><input type="number" inputmode="decimal" step="0.01" min="1" max="30" data-baby="weight" value="${esc(state.baby.weight)}"></label>
+    <label class="field"><span>Weighed on</span><input type="date" data-baby="weighed" value="${esc(state.baby.weighed)}" max="${todayISO()}"></label>
+    <p class="muted" style="margin:0;font-size:.85rem">Weight goes in the shared summary. Meal suggestions follow age and appetite, not weight.</p>
   </section>
   <section class="panel"><h2>Data</h2>
     <p class="muted" style="margin:0">Everything stays on this phone. Export a backup now and then, and import it if you change phone or clear browser data. Share a summary to send a plain-text overview to a health visitor or GP.</p>
@@ -677,7 +962,7 @@ function renderProgress(){
 
 function render(){
   const app=document.getElementById('app');
-  const views={foods:renderFoods, allergens:renderAllergens, diary:renderDiary, progress:renderProgress};
+  const views={foods:renderFoods, meals:renderMeals, allergens:renderAllergens, diary:renderDiary, progress:renderProgress};
   app.innerHTML=views[ui.tab]();
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current', b.dataset.tab===ui.tab?'page':'false'));
   document.getElementById('fab').style.display = ui.tab==='foods' ? '' : 'none';
@@ -883,6 +1168,8 @@ function summaryText(){
   L.push(`${state.baby.name||'Baby'}: weaning summary, ${fmtDate(todayISO())}`);
   if (babyAge()) L.push(`Age: ${babyAge()}`);
   if (state.baby.start) L.push(`Started weaning: ${fmtDate(state.baby.start)}`);
+  if (state.baby.weight) L.push(`Weight: ${state.baby.weight} kg${state.baby.weighed?` (weighed ${fmtDate(state.baby.weighed)})`:''}`);
+  if (state.prefs.avoid.length) L.push(`Allergens avoided in meal suggestions: ${state.prefs.avoid.map(alName).join(', ')}`);
   const tried=foods.filter(f=>tries(f.id).length);
   L.push(`Foods tried: ${tried.length}`,'');
   for (const c of CATEGORIES){
@@ -955,10 +1242,25 @@ document.addEventListener('click', e=>{
     case 'export': exportData(); break;
     case 'import': document.getElementById('importFile').click(); break;
     case 'install': ui.deferredInstall.prompt(); ui.deferredInstall.userChoice.finally(()=>{ui.deferredInstall=null;render();}); break;
+    case 'meal-settings': openMealSettings(); break;
+    case 'meal-library': openLibrary(); break;
+    case 'close-sheet': closeSheet(); break;
+    case 'recipe': openRecipe(el.dataset.r); break;
+    case 'recipe-log': logRecipe(el.dataset.r, el.dataset.m); break;
+    case 'plan-day': { const v=+el.dataset.v; ui.planOffset = v===0 ? 0 : Math.max(-7, Math.min(13, ui.planOffset+v)); render(); break; }
+    case 'plan-shuffle': { const key=isoOffset(ui.planOffset)+'|'+el.dataset.k; ui.shuffle[key]=(ui.shuffle[key]||0)+1; render(); break; }
+    case 'lib-slot': ui.libSlot=el.dataset.v; pressIn('lib-slot', ui.libSlot); renderLibList(); break;
+    case 'pf-stage': state.prefs.stage = el.dataset.v==='auto' ? 'auto' : +el.dataset.v; pressIn(act, el.dataset.v); savePrefs(); break;
+    case 'pf-meals': state.prefs.meals = el.dataset.v==='auto' ? 'auto' : +el.dataset.v; pressIn(act, el.dataset.v); savePrefs(); break;
+    case 'pf-intro': state.prefs.introduce = el.dataset.v; pressIn(act, el.dataset.v); savePrefs(); break;
+    case 'pf-avoid': { const v=el.dataset.v, a=state.prefs.avoid; state.prefs.avoid = a.includes(v) ? a.filter(x=>x!==v) : [...a, v];
+      const on=state.prefs.avoid.includes(v); el.setAttribute('aria-pressed', on); el.textContent = on?'Avoiding':'Avoid'; savePrefs(); break; }
+    case 'pf-flag': { const k=el.dataset.k; state.prefs[k]=!state.prefs[k]; el.setAttribute('aria-pressed', state.prefs[k]); el.textContent=state.prefs[k]?'On':'Off'; savePrefs(); break; }
     case 'reset': if (confirm('Delete all tries, foods and settings on this phone?') && confirm('This cannot be undone. Delete everything?')){ state=blankState(); save(); render(); toast('All data deleted'); } break;
   }
 });
-function refreshAfterChange(){ render(); } // full render so the plate, ideas and filter counts all update
+function refreshAfterChange(){ render(); }
+function savePrefs(){ save(); render(); } // re-renders the tab behind the open settings sheet // full render so the plate, ideas and filter counts all update
 
 function saveTry(){
   const d=document.getElementById('dDate').value;
@@ -1002,6 +1304,7 @@ function saveNewFood(){
 
 document.addEventListener('input', e=>{
   if (e.target.id==='q'){ ui.q=e.target.value.trim(); refreshFoods(); }
+  if (e.target.id==='lq'){ ui.libQ=e.target.value.trim(); renderLibList(); }
   if (e.target.id==='mq'){ mealDraft.q=e.target.value.trim(); renderMealParts(); }
   if (e.target.dataset.miNote && mealDraft){ mealDraft.items.find(i=>i.k===+e.target.dataset.miNote).n=e.target.value; }
   if (e.target.id==='mNote' && mealDraft){ mealDraft.n=e.target.value; }
@@ -1027,7 +1330,7 @@ document.getElementById('importFile').addEventListener('change', async e=>{
     const parsed=JSON.parse(await file.text()); const data=parsed.data||parsed;
     if (typeof data!=='object' || !data.log) throw new Error('not a backup');
     if (!confirm('Replace everything on this phone with this backup?')) return;
-    state=Object.assign(blankState(), data); save(); render(); toast('Backup imported');
+    state=withDefaults(Object.assign(blankState(), data)); save(); render(); toast('Backup imported');
   }catch(err){ toast('That file is not a Little Plates backup'); }
 });
 
